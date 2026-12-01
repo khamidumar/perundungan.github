@@ -15,6 +15,12 @@ Aturan pengisian ada di [`aturan kerja.md`](aturan kerja.md).
 **Alasan:** kenapa perubahan ini dikerjakan — masalah atau permintaan yang mendasarinya.
 ```
 
+## 2026-12-01 — Penambahan Halaman Pengerjaan Asesmen di Frontend Siswa
+
+**Ruang lingkup:** client
+
+**Alasan:** Menambahkan view `AssessmentWorking.vue` dan route `/siswa/asesmen/pengerjaan` agar siswa dapat mengerjakan soal dan mengirim jawaban melalui antarmuka web, serta menghubungkan Login dengan backend API.
+
 ## 2026-12-01 — Pembaruan Dokumentasi project.md (Penegasan Strategi Antarmuka Mobile-First Siswa vs Responsive Admin/Guru)
 
 **Ruang lingkup:** docs

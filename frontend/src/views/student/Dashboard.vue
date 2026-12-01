@@ -11,7 +11,11 @@
       <button class="menu-card" @click="activeTab = 'edukasi'">📚 Edukasi & Bantuan</button>
     </nav>
     <section class="content-area">
-      <p v-if="activeTab === 'beranda'">Status asesmen minggu ini: ⏳ Belum Diisi</p>
+      <p v-if="activeTab === 'beranda'">
+        Status asesmen minggu ini: ⏳ Belum Diisi
+        <br />
+        <button class="start-btn" @click="$router.push('/siswa/asesmen/pengerjaan')">Mulai Asesmen</button>
+      </p>
       <p v-if="activeTab === 'dukungan'">Pojok Dukungan (chat dengan Guru BK/Wali Kelas)</p>
       <p v-if="activeTab === 'riwayat'">Riwayat pengerjaan (hanya tanggal & status)</p>
       <p v-if="activeTab === 'edukasi'">Artikel & materi anti-perundungan</p>
@@ -67,5 +71,14 @@ export default {
   padding: 16px;
   border-radius: 12px;
   background: #fafafa;
+}
+.start-btn {
+  margin-top: 12px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #4a6cf7;
+  color: white;
+  cursor: pointer;
 }
 </style>

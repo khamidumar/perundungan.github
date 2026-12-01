@@ -30,6 +30,8 @@
 </template>
 
 <script>
+import axios from 'axios';
+
 export default {
   name: 'LoginView',
   data() {
@@ -37,17 +39,36 @@ export default {
       username: '',
       password: '',
       birthDate: '',
-      role: 'student'
+      role: 'student',
+      loading: false,
+      error: ''
     }
   },
   methods: {
-    handleLogin() {
-      if (this.role === 'student') {
-        this.$router.push('/siswa/dashboard')
-      } else if (this.role === 'system_admin') {
-        this.$router.push('/admin/whatsapp')
-      } else {
-        this.$router.push('/guru/dashboard')
+    async handleLogin() {
+      this.loading = true;
+      this.error = '';
+      try {
+        const payload = { username: this.username, role: this.role };
+        if (this.role === 'student') {
+          payload.birth_date = this.birthDate;
+        } else {
+          payload.password = this.password;
+        }
+        const res = await axios.post('http://localhost:5000/api/auth/login', payload);
+        localStorage.setItem('token', res.data.token);
+        localStorage.setItem('role', res.data.user.role);
+        if (this.role === 'student') {
+          this.$router.push('/siswa/dashboard');
+        } else if (this.role === 'system_admin') {
+          this.$router.push('/admin/whatsapp');
+        } else {
+          this.$router.push('/guru/dashboard');
+        }
+      } catch (e) {
+        this.error = e.response?.data?.message || 'Login gagal';
+      } finally {
+        this.loading = false;
       }
     }
   }

@@ -34,7 +34,7 @@ describe('Antrean & Eskalasi', () => {
   });
 
   it('Ringan tidak masuk antrean', async () => {
-    const answers = [{ question_id: 1, score_victim: 1, score_bully: 1 }];
+    const answers = [{ question_id: 1, score: 1 }];
     await request(app)
       .post('/api/assessments/submit')
       .set('Authorization', `Bearer ${studentToken}`)
@@ -45,7 +45,11 @@ describe('Antrean & Eskalasi', () => {
   });
 
   it('Sangat Parah masuk antrean dengan prioritas', async () => {
-    const answers = [{ question_id: 1, score_victim: 20, score_bully: 20 }];
+    // Need insert a question with category 'Korban' first in test DB
+    const [q] = await db.query(`INSERT INTO questions (grade_cluster, category, question_text, question_type) VALUES ('SMP', 'Korban', 'Q1', 'skala')`);
+    const qId = q.insertId;
+
+    const answers = [{ question_id: qId, score: 20 }];
     await request(app)
       .post('/api/assessments/submit')
       .set('Authorization', `Bearer ${studentToken}`)

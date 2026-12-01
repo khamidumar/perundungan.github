@@ -30,15 +30,24 @@ exports.getQuestions = async (req, res) => {
 exports.submitAssessment = async (req, res) => {
   try {
     const studentId = req.user.id;
-    const { period_id, answers } = req.body; // answers: [{question_id, score_victim, score_bully}]
+    const { period_id, answers } = req.body; // answers: [{question_id, score}]
 
-    // Calculate score
+    // Calculate score based on question category from DB
     let totalVictim = 0;
     let totalBully = 0;
-    answers.forEach(a => {
-      totalVictim += (a.score_victim || 0);
-      totalBully += (a.score_bully || 0);
-    });
+
+    for (const a of answers) {
+      const [qRows] = await db.query(`SELECT category FROM questions WHERE id = ?`, [a.question_id]);
+      if (qRows.length > 0) {
+        const cat = qRows[0].category;
+        const score = parseInt(a.score || 0, 10);
+        if (cat === 'Korban') {
+          totalVictim += score;
+        } else if (cat === 'Pelaku') {
+          totalBully += score;
+        }
+      }
+    }
 
     let severity = 'Ringan';
     if (totalVictim > 15 || totalBully > 15) severity = 'Sangat Parah';

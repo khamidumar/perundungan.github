@@ -16,6 +16,11 @@ const routes = [
     component: () => import('../views/student/Dashboard.vue')
   },
   {
+    path: '/siswa/asesmen/pengerjaan',
+    name: 'AssessmentWorking',
+    component: () => import('../views/student/AssessmentWorking.vue')
+  },
+  {
     path: '/guru/dashboard',
     name: 'TeacherDashboard',
     component: () => import('../views/teacher/Dashboard.vue')
