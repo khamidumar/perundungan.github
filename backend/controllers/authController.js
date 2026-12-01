@@ -34,7 +34,8 @@ exports.login = async (req, res) => {
 
     if (user.role === 'student') {
       // For student, verify birth_date (YYYY-MM-DD format match)
-      const dbBirthDate = new Date(user.birth_date).toISOString().split('T')[0];
+      const d = new Date(user.birth_date);
+      const dbBirthDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       if (dbBirthDate !== birth_date) {
         return res.status(401).json({ message: 'Invalid NIS or birth date' });
       }
